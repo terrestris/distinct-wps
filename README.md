@@ -27,6 +27,22 @@ version: in `WEB-INF/lib` there will be a .jar like `jackson-core-2.10.5.jar`.
 That means you need to download [jackson-databind-2.10.5.jar](https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind/2.10.5)
 and [jackson-annotations-2.10.5.jar](https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-annotations/2.10.5).
 
+### GeoServer Cloud ###
+
+Add the jar to the classpath of the `wps` service, for example in a
+directory mounted at `/opt/additional_libs`:
+
+```yaml
+  wps:
+    volumes:
+      - ./plugins:/opt/additional_libs:ro
+```
+
+Add it to the `webui` service in the same way to list the process in the
+WPS security page and in the WPS request builder.
+
+The jar includes JSqlParser. GeoServer Cloud provides the other dependencies.
+
 ## Inputs ##
 
 * use `layerName` to specify the qualified feature type name
